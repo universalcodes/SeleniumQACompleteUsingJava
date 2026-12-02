@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stale Table Practice</title>
+</head>
+<body>
+<h1>Employee Table</h1>
+
+<table id="employeeTable" border="1">
+    <tbody>
+    <tr>
+        <td>101</td>
+        <td>Ravi</td>
+    </tr>
+    <tr>
+        <td>102</td>
+        <td>Neha</td>
+    </tr>
+    </tbody>
+</table>
+
+<button id="refreshTableButton" onclick="refreshTable()">
+    Refresh Employees
+</button>
+
+<script>
+    function refreshTable() {
+        const oldBody =
+            document.querySelector("#employeeTable tbody");
+
+        const newBody = document.createElement("tbody");
+
+        newBody.innerHTML = `
+            <tr>
+                <td>201</td>
+                <td>Asha</td>
+            </tr>
+            <tr>
+                <td>202</td>
+                <td>Vikram</td>
+            </tr>
+        `;
+
+        oldBody.replaceWith(newBody);
+    }
+</script>
+</body>
+</html>
