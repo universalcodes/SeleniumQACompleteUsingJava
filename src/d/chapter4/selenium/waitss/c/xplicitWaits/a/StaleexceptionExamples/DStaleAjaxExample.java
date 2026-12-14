@@ -10,7 +10,8 @@ public class DStaleAjaxExample {
         openGoogleBrowser.get("F:\\Full Selenium Java Journey\\CompleteQASelenium\\htmlCodes\\Y2StaleAjexExample.html");
         WebElement findTableElement = openGoogleBrowser.findElement(By.xpath("//table[@id='employeeTable']/child::tbody/tr/td[text()='101']"));
         System.out.println(findTableElement.isDisplayed());
-        WebElement clickBtn = openGoogleBrowser.findElement(By.xpath("//button[@id='btn']"));
-
+       WebElement clickBtn = openGoogleBrowser.findElement(By.xpath("//button[@id='refreshTableButton']"));
+        clickBtn.click();
+        System.out.println(findTableElement.isDisplayed());
     }
 }
